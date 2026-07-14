@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GestorGastosMobile.Views.ResumenPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#101418"
+    Title="Resumen mensual">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <!-- Encabezado -->
+            <VerticalStackLayout Spacing="4">
+                <Label
+                    Text="Resumen mensual"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <Label
+                    Text="Selecciona un mes para revisar tus gastos"
+                    FontSize="15"
+                    TextColor="#AAB2BD" />
+            </VerticalStackLayout>
+
+            <!-- Selectores -->
+            <Border
+                BackgroundColor="#1F2937"
+                StrokeShape="RoundRectangle 20"
+                Padding="18">
+
+                <VerticalStackLayout Spacing="14">
+
+                    <Label
+                        Text="Periodo"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+
+                        <VerticalStackLayout Grid.Column="0" Spacing="6">
+                            <Label Text="Mes" TextColor="#AAB2BD" FontSize="14" />
+
+                            <Picker
+                                x:Name="MesPicker"
+                                Title="Mes"
+                                TextColor="White"
+                                TitleColor="#6B7280"
+                                BackgroundColor="#111827"
+                                SelectedIndexChanged="OnPeriodoChanged">
+
+                                <Picker.Items>
+                                    <x:String>Enero</x:String>
+                                    <x:String>Febrero</x:String>
+                                    <x:String>Marzo</x:String>
+                                    <x:String>Abril</x:String>
+                                    <x:String>Mayo</x:String>
+                                    <x:String>Junio</x:String>
+                                    <x:String>Julio</x:String>
+                                    <x:String>Agosto</x:String>
+                                    <x:String>Septiembre</x:String>
+                                    <x:String>Octubre</x:String>
+                                    <x:String>Noviembre</x:String>
+                                    <x:String>Diciembre</x:String>
+                                </Picker.Items>
+                            </Picker>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="6">
+                            <Label Text="Año" TextColor="#AAB2BD" FontSize="14" />
+
+                            <Picker
+                                x:Name="AnioPicker"
+                                Title="Año"
+                                TextColor="White"
+                                TitleColor="#6B7280"
+                                BackgroundColor="#111827"
+                                SelectedIndexChanged="OnPeriodoChanged" />
+                        </VerticalStackLayout>
+
+                    </Grid>
+
+                    <Button
+                        Text="Actualizar resumen"
+                        BackgroundColor="#2563EB"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="16"
+                        HeightRequest="50"
+                        Clicked="OnActualizarClicked" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tarjeta total -->
+            <Border
+                BackgroundColor="#7C3AED"
+                StrokeShape="RoundRectangle 24"
+                Padding="22">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label
+                        x:Name="PeriodoLabel"
+                        Text="Mes actual"
+                        TextColor="#EDE9FE"
+                        FontSize="15" />
+
+                    <Label
+                        x:Name="TotalMesLabel"
+                        Text="$0"
+                        TextColor="White"
+                        FontSize="38"
+                        FontAttributes="Bold" />
+
+                    <Label
+                        Text="Total gastado en el periodo seleccionado"
+                        TextColor="#DDD6FE"
+                        FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Tarjetas estadísticas -->
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+
+                <Border
+                    Grid.Column="0"
+                    BackgroundColor="#1F2937"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Gastos" TextColor="#AAB2BD" FontSize="14" />
+
+                        <Label
+                            x:Name="CantidadGastosLabel"
+                            Text="0"
+                            TextColor="White"
+                            FontSize="28"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Registros" TextColor="#AAB2BD" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border
+                    Grid.Column="1"
+                    BackgroundColor="#1F2937"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Categoría top" TextColor="#AAB2BD" FontSize="14" />
+
+                        <Label
+                            x:Name="CategoriaTopLabel"
+                            Text="N/A"
+                            TextColor="White"
+                            FontSize="24"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Mayor gasto" TextColor="#AAB2BD" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <!-- Resumen por categoría -->
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    Text="Gastos por categoría"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <CollectionView
+                    x:Name="CategoriasCollectionView"
+                    EmptyView="No hay categorías para este mes.">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                BackgroundColor="#1F2937"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16"
+                                Margin="0,0,0,10">
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Text="{Binding Categoria}"
+                                        TextColor="White"
+                                        FontSize="17"
+                                        FontAttributes="Bold" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="{Binding TotalTexto}"
+                                        TextColor="#22C55E"
+                                        FontSize="17"
+                                        FontAttributes="Bold" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Text="{Binding CantidadTexto}"
+                                        TextColor="#AAB2BD"
+                                        FontSize="13"
+                                        Margin="0,6,0,0" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Text="{Binding PorcentajeTexto}"
+                                        TextColor="#AAB2BD"
+                                        FontSize="13"
+                                        Margin="0,6,0,0" />
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+            <!-- Gastos del mes -->
+            <VerticalStackLayout Spacing="10">
+                <Label
+                    Text="Gastos del mes"
+                    TextColor="White"
+                    FontSize="20"
+                    FontAttributes="Bold" />
+
+                <CollectionView
+                    x:Name="GastosMesCollectionView"
+                    EmptyView="No tienes gastos registrados en este mes.">
+
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <Border
+                                BackgroundColor="#1F2937"
+                                StrokeShape="RoundRectangle 18"
+                                Padding="16"
+                                Margin="0,0,0,10">
+
+                                <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="0"
+                                        Text="{Binding Descripcion}"
+                                        TextColor="White"
+                                        FontSize="17"
+                                        FontAttributes="Bold" />
+
+                                    <Label
+                                        Grid.Row="0"
+                                        Grid.Column="1"
+                                        Text="{Binding Valor, StringFormat='${0:N0}'}"
+                                        TextColor="#22C55E"
+                                        FontSize="17"
+                                        FontAttributes="Bold" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="0"
+                                        Text="{Binding Categoria}"
+                                        TextColor="#AAB2BD"
+                                        FontSize="14" />
+
+                                    <Label
+                                        Grid.Row="1"
+                                        Grid.Column="1"
+                                        Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                                        TextColor="#AAB2BD"
+                                        FontSize="14" />
+
+                                    <Label
+                                        Grid.Row="2"
+                                        Grid.ColumnSpan="2"
+                                        Text="{Binding Nota}"
+                                        TextColor="#6B7280"
+                                        FontSize="13"
+                                        Margin="0,6,0,0" />
+
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

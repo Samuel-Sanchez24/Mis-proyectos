@@ -1,0 +1,50 @@
+﻿@model Propinas.Models.PropinaViewModel
+
+@{
+    ViewData["Title"] = "Calculadora de Propinas";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Calculadora de Propinas</h2>
+
+        <form asp-action="Index" method="post">
+            <div class="mb-3">
+                <label asp-for="MontoCuenta" class="form-label">Monto total de la cuenta</label>
+                <input asp-for="MontoCuenta" class="form-control" placeholder="Ejemplo: 50000" />
+                <span asp-validation-for="MontoCuenta" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="PorcentajePropina" class="form-label">Porcentaje de propina</label>
+                <select asp-for="PorcentajePropina" class="form-select">
+                    <option value="">Seleccione un porcentaje</option>
+                    <option value="5">5%</option>
+                    <option value="10">10%</option>
+                    <option value="15">15%</option>
+                    <option value="20">20%</option>
+                </select>
+                <span asp-validation-for="PorcentajePropina" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Calcular Propina
+            </button>
+        </form>
+
+        @if (Model.TotalPagar > 0)
+        {
+            <div class="alert alert-success mt-4">
+                <h4>Resultado</h4>
+                <p><strong>Monto de la cuenta:</strong> @Model.MontoCuenta.ToString("C")</p>
+                <p><strong>Porcentaje de propina:</strong> @Model.PorcentajePropina%</p>
+                <p><strong>Valor de la propina:</strong> @Model.ValorPropina.ToString("C")</p>
+                <p><strong>Total a pagar:</strong> @Model.TotalPagar.ToString("C")</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,40 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorGastosMobile\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{0F708FC7-89AC-EC4C-6891-5D7C19B0392A}|GestorGastosMobile\\GestorGastosMobile.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestorgastosmobile\\gestorgastosmobile\\gestorgastosmobile.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{0F708FC7-89AC-EC4C-6891-5D7C19B0392A}|GestorGastosMobile\\GestorGastosMobile.csproj|solutionrelative:gestorgastosmobile\\gestorgastosmobile.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b2375e54-d885-3426-9cf9-ca48e71a58bc}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "GestorGastosMobile",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorGastosMobile\\GestorGastosMobile\\GestorGastosMobile.csproj",
+              "RelativeDocumentMoniker": "GestorGastosMobile\\GestorGastosMobile.csproj",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorGastosMobile\\GestorGastosMobile\\GestorGastosMobile.csproj",
+              "RelativeToolTip": "GestorGastosMobile\\GestorGastosMobile.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-06-11T04:22:33.146Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+﻿@model IEnumerable<ListaTareas.Models.TaskItem>
+
+@{
+    ViewData["Title"] = "Lista de tareas";
+}
+
+<div class="container mt-4">
+    <h2 class="mb-4">Lista de tareas</h2>
+
+    <form asp-action="Create" method="post" class="mb-4">
+        @Html.AntiForgeryToken()
+
+        <div class="input-group">
+            <input type="text" name="Title" class="form-control" placeholder="Escribe una nueva tarea" required />
+            <button type="submit" class="btn btn-primary">
+                Agregar
+            </button>
+        </div>
+    </form>
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Tarea</th>
+                <th>Estado</th>
+                <th style="width: 220px;">Acciones</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var task in Model)
+            {
+                <tr>
+                    <td>
+                        @if (task.IsCompleted)
+                        {
+                            <span style="text-decoration: line-through; color: gray;">
+                                @task.Title
+                            </span>
+                        }
+                        else
+                        {
+                            <span>@task.Title</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (task.IsCompleted)
+                        {
+                            <span class="badge bg-success">Completada</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Pendiente</span>
+                        }
+                    </td>
+
+                    <td>
+                        @if (!task.IsCompleted)
+                        {
+                            <form asp-action="Complete" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@task.Id" />
+                                <button type="submit" class="btn btn-success btn-sm">
+                                    Completar
+                                </button>
+                            </form>
+                        }
+
+                        <form asp-action="Delete" method="post" class="d-inline">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@task.Id" />
+                            <button type="submit" class="btn btn-danger btn-sm">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

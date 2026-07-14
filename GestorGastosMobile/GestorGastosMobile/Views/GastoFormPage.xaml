@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GestorGastosMobile.Views.GastoFormPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#101418"
+    Title="Gasto">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="18">
+
+            <Label 
+                x:Name="TituloLabel"
+                Text="Nuevo gasto"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="White" />
+
+            <Label 
+                Text="Registra o actualiza la información del gasto"
+                FontSize="15"
+                TextColor="#AAB2BD" />
+
+            <Border BackgroundColor="#1F2937" StrokeShape="RoundRectangle 20" Padding="18">
+                <VerticalStackLayout Spacing="16">
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Descripción" TextColor="White" FontAttributes="Bold" />
+                        <Entry
+                            x:Name="DescripcionEntry"
+                            Placeholder="Ej: Almuerzo, taxi, mercado"
+                            TextColor="White"
+                            PlaceholderColor="#6B7280"
+                            BackgroundColor="#111827" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Valor" TextColor="White" FontAttributes="Bold" />
+                        <Entry
+                            x:Name="ValorEntry"
+                            Placeholder="Ej: 18000"
+                            Keyboard="Numeric"
+                            TextColor="White"
+                            PlaceholderColor="#6B7280"
+                            BackgroundColor="#111827" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Fecha" TextColor="White" FontAttributes="Bold" />
+                        <DatePicker
+                            x:Name="FechaPicker"
+                            TextColor="White"
+                            BackgroundColor="#111827" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Categoría" TextColor="White" FontAttributes="Bold" />
+                        <Picker
+                            x:Name="CategoriaPicker"
+                            Title="Selecciona una categoría"
+                            TextColor="White"
+                            TitleColor="#6B7280"
+                            BackgroundColor="#111827">
+                            <Picker.Items>
+                                <x:String>Comida</x:String>
+                                <x:String>Transporte</x:String>
+                                <x:String>Servicios</x:String>
+                                <x:String>Entretenimiento</x:String>
+                                <x:String>Salud</x:String>
+                                <x:String>Educación</x:String>
+                                <x:String>Ropa</x:String>
+                                <x:String>Otros</x:String>
+                            </Picker.Items>
+                        </Picker>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="Nota opcional" TextColor="White" FontAttributes="Bold" />
+                        <Editor
+                            x:Name="NotaEditor"
+                            Placeholder="Agrega una observación si quieres"
+                            HeightRequest="90"
+                            TextColor="White"
+                            PlaceholderColor="#6B7280"
+                            BackgroundColor="#111827" />
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </Border>
+
+            <Button
+                x:Name="GuardarButton"
+                Text="Guardar gasto"
+                BackgroundColor="#22C55E"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                HeightRequest="55"
+                Clicked="OnGuardarClicked" />
+
+            <Button
+                Text="Volver"
+                BackgroundColor="#374151"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                HeightRequest="55"
+                Clicked="OnVolverClicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

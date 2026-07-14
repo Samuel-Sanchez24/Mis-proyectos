@@ -1,0 +1,171 @@
+﻿@{
+    ViewData["Title"] = "Cronómetro Online";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-dark text-white text-center">
+                    <h2 class="mb-0">Cronómetro Online</h2>
+                </div>
+
+                <div class="card-body text-center">
+
+                    <div id="display" class="display-3 fw-bold mb-4">
+                        00:00:00.000
+                    </div>
+
+                    <div class="mb-4">
+                        <button id="btnIniciar" class="btn btn-success btn-lg me-2">
+                            Iniciar
+                        </button>
+
+                        <button id="btnPausar" class="btn btn-warning btn-lg me-2" disabled>
+                            Pausar
+                        </button>
+
+                        <button id="btnReiniciar" class="btn btn-danger btn-lg me-2">
+                            Reiniciar
+                        </button>
+
+                        <button id="btnVuelta" class="btn btn-primary btn-lg" disabled>
+                            Registrar vuelta
+                        </button>
+                    </div>
+
+                    <h4 class="text-start">Vueltas registradas</h4>
+
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-striped mt-3">
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>#</th>
+                                    <th>Tiempo parcial</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tablaVueltas">
+                                <tr id="sinVueltas">
+                                    <td colspan="2" class="text-muted">
+                                        No hay vueltas registradas todavía.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script>
+    let tiempoInicio = 0;
+    let tiempoAcumulado = 0;
+    let intervalo = null;
+    let cronometroActivo = false;
+    let numeroVuelta = 1;
+
+    const display = document.getElementById("display");
+    const btnIniciar = document.getElementById("btnIniciar");
+    const btnPausar = document.getElementById("btnPausar");
+    const btnReiniciar = document.getElementById("btnReiniciar");
+    const btnVuelta = document.getElementById("btnVuelta");
+    const tablaVueltas = document.getElementById("tablaVueltas");
+
+    function formatearTiempo(tiempo) {
+        let horas = Math.floor(tiempo / 3600000);
+        let minutos = Math.floor((tiempo % 3600000) / 60000);
+        let segundos = Math.floor((tiempo % 60000) / 1000);
+        let milisegundos = tiempo % 1000;
+
+        return (
+            String(horas).padStart(2, "0") + ":" +
+            String(minutos).padStart(2, "0") + ":" +
+            String(segundos).padStart(2, "0") + "." +
+            String(milisegundos).padStart(3, "0")
+        );
+    }
+
+    function actualizarCronometro() {
+        const tiempoActual = Date.now();
+        const tiempoTranscurrido = tiempoActual - tiempoInicio + tiempoAcumulado;
+
+        display.textContent = formatearTiempo(tiempoTranscurrido);
+    }
+
+    btnIniciar.addEventListener("click", function () {
+        if (!cronometroActivo) {
+            tiempoInicio = Date.now();
+
+            intervalo = setInterval(actualizarCronometro, 10);
+
+            cronometroActivo = true;
+
+            btnIniciar.disabled = true;
+            btnPausar.disabled = false;
+            btnVuelta.disabled = false;
+        }
+    });
+
+    btnPausar.addEventListener("click", function () {
+        if (cronometroActivo) {
+            clearInterval(intervalo);
+
+            tiempoAcumulado += Date.now() - tiempoInicio;
+            cronometroActivo = false;
+
+            btnIniciar.disabled = false;
+            btnPausar.disabled = true;
+            btnVuelta.disabled = true;
+        }
+    });
+
+    btnReiniciar.addEventListener("click", function () {
+        clearInterval(intervalo);
+
+        tiempoInicio = 0;
+        tiempoAcumulado = 0;
+        intervalo = null;
+        cronometroActivo = false;
+        numeroVuelta = 1;
+
+        display.textContent = "00:00:00.000";
+
+        tablaVueltas.innerHTML = `
+            <tr id="sinVueltas">
+                <td colspan="2" class="text-muted">
+                    No hay vueltas registradas todavía.
+                </td>
+            </tr>
+        `;
+
+        btnIniciar.disabled = false;
+        btnPausar.disabled = true;
+        btnVuelta.disabled = true;
+    });
+
+    btnVuelta.addEventListener("click", function () {
+        const tiempoActual = display.textContent;
+
+        const filaSinVueltas = document.getElementById("sinVueltas");
+
+        if (filaSinVueltas) {
+            filaSinVueltas.remove();
+        }
+
+        const fila = document.createElement("tr");
+
+        fila.innerHTML = `
+            <td>${numeroVuelta}</td>
+            <td>${tiempoActual}</td>
+        `;
+
+        tablaVueltas.appendChild(fila);
+
+        numeroVuelta++;
+    });
+</script>

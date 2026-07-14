@@ -1,0 +1,15 @@
+<api>
+  <jcw-types>
+    <type name="MainActivity" package="crc64a76d75e607bb6e5e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiAppCompatActivity" partial_assembly_qualified_name="GestorGastosMobile.MainActivity, GestorGastosMobile">
+      <constructors>
+        <constructor name="MainActivity" method="n_.ctor:()V:" jni_signature="()V" managed_parameters="" retval="void" is_dynamically_registered="True" />
+        <constructor name="MainActivity" method="n_.ctor:(I)V:" jni_signature="(I)V" managed_parameters="System.Int32, System.Private.CoreLib" params="int p0" retval="void" is_dynamically_registered="True" super_call="p0" activate_call="p0" />
+      </constructors>
+    </type>
+    <type name="MainApplication" package="crc64a76d75e607bb6e5e" application_java_class="android.app.Application" mono_runtime_initialization="mono.MonoPackageManager.LoadApplication (context);" extends_type="crc6488302ad6e9e4df1a.MauiApplication" is_application="True" partial_assembly_qualified_name="GestorGastosMobile.MainApplication, GestorGastosMobile" application_constructor="MainApplication" />
+  </jcw-types>
+  <acw-types partial-assembly-name="GestorGastosMobile" module-name="GestorGastosMobile.dll">
+    <type assembly-qualified-name="GestorGastosMobile.MainActivity, GestorGastosMobile, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="gestorgastosmobile.MainActivity" java-key="crc64a76d75e607bb6e5e.MainActivity" managed-key="GestorGastosMobile.MainActivity" partial-assembly-qualified-name="GestorGastosMobile.MainActivity, GestorGastosMobile" />
+    <type assembly-qualified-name="GestorGastosMobile.MainApplication, GestorGastosMobile, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null" compat-jni-name="gestorgastosmobile.MainApplication" java-key="crc64a76d75e607bb6e5e.MainApplication" managed-key="GestorGastosMobile.MainApplication" partial-assembly-qualified-name="GestorGastosMobile.MainApplication, GestorGastosMobile" />
+  </acw-types>
+</api>

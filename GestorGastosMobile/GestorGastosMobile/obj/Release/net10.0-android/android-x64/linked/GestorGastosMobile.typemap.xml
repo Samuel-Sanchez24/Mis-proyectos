@@ -1,0 +1,8 @@
+<api type="release" assembly-name="GestorGastosMobile" mvid="578332d00ba84d9ebe6264f0e46f69f1">
+  <module assembly-name="GestorGastosMobile" mvid="578332d00ba84d9ebe6264f0e46f69f1" mvid-bytes="0DKDV6gLnk2+YmTw5G9p8Q==">
+    <types-scratch>
+      <entry key="crc64a76d75e607bb6e5e/MainActivity" java-name="crc64a76d75e607bb6e5e/MainActivity" managed-type-name="GestorGastosMobile.MainActivity" token="33554442" />
+      <entry key="crc64a76d75e607bb6e5e/MainApplication" java-name="crc64a76d75e607bb6e5e/MainApplication" managed-type-name="GestorGastosMobile.MainApplication" token="33554443" />
+    </types-scratch>
+  </module>
+</api>

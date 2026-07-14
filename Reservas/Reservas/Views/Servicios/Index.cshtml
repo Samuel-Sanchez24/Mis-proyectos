@@ -1,0 +1,27 @@
+﻿@model List<Reservas.Models.Servicio>
+
+<h1>Servicios disponibles</h1>
+
+<a asp-action="Crear" class="btn btn-primary mb-3">Crear servicio</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th>Precio</th>
+            <th>Duración</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var servicio in Model)
+        {
+            <tr>
+                <td>@servicio.Nombre</td>
+                <td>@servicio.Descripcion</td>
+                <td>@servicio.Precio</td>
+                <td>@servicio.DuracionMinutos minutos</td>
+            </tr>
+        }
+    </tbody>
+</table>

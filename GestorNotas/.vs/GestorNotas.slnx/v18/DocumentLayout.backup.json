@@ -1,0 +1,133 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\controllers\\notascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\controllers\\notascontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\models\\nota.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\models\\nota.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\views\\notas\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\views\\notas\\delete.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\views\\notas\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\views\\notas\\edit.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\views\\notas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\views\\notas\\create.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|c:\\users\\usuario\\onedrive\\escritorio\\samuel\\gestornotas\\gestornotas\\views\\notas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{1AC5D971-1FA3-2DB1-BD0F-5EFAADFD6304}|GestorNotas\\GestorNotas.csproj|solutionrelative:gestornotas\\views\\notas\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Nota.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Models\\Nota.cs",
+              "RelativeDocumentMoniker": "GestorNotas\\Models\\Nota.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Models\\Nota.cs",
+              "RelativeToolTip": "GestorNotas\\Models\\Nota.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAuwBAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-28T23:15:30.072Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Program.cs",
+              "RelativeDocumentMoniker": "GestorNotas\\Program.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Program.cs",
+              "RelativeToolTip": "GestorNotas\\Program.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAABgAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-28T22:58:57.896Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Delete.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Delete.cshtml",
+              "RelativeDocumentMoniker": "GestorNotas\\Views\\Notas\\Delete.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Delete.cshtml",
+              "RelativeToolTip": "GestorNotas\\Views\\Notas\\Delete.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-28T22:58:29.017Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "Edit.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Edit.cshtml",
+              "RelativeDocumentMoniker": "GestorNotas\\Views\\Notas\\Edit.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Edit.cshtml",
+              "RelativeToolTip": "GestorNotas\\Views\\Notas\\Edit.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-28T22:57:29.876Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Create.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Create.cshtml",
+              "RelativeDocumentMoniker": "GestorNotas\\Views\\Notas\\Create.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Create.cshtml",
+              "RelativeToolTip": "GestorNotas\\Views\\Notas\\Create.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-28T22:56:54.967Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Index.cshtml",
+              "RelativeDocumentMoniker": "GestorNotas\\Views\\Notas\\Index.cshtml",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Views\\Notas\\Index.cshtml",
+              "RelativeToolTip": "GestorNotas\\Views\\Notas\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAABBAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-05-28T22:55:54.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "NotasController.cs",
+              "DocumentMoniker": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Controllers\\NotasController.cs",
+              "RelativeDocumentMoniker": "GestorNotas\\Controllers\\NotasController.cs",
+              "ToolTip": "C:\\Users\\USUARIO\\OneDrive\\Escritorio\\Samuel\\GestorNotas\\GestorNotas\\Controllers\\NotasController.cs",
+              "RelativeToolTip": "GestorNotas\\Controllers\\NotasController.cs",
+              "ViewState": "AgIAAGIAAAAAAAAAAAA9wDgAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-05-28T22:35:36.877Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

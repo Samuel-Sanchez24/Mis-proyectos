@@ -1,0 +1,65 @@
+﻿@model Contraseñas.Models.PasswordGeneratorViewModel
+
+@{
+    ViewData["Title"] = "Generador de Contraseñas Seguras";
+}
+
+<div class="container mt-5">
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">Generador de Contraseñas Seguras</h2>
+
+        <form asp-action="Index" method="post">
+            <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Length" class="form-label">Longitud de la contraseña</label>
+                <input asp-for="Length" class="form-control" type="number" min="4" max="64" />
+                <span asp-validation-for="Length" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-2">
+                <input asp-for="IncludeUppercase" class="form-check-input" />
+                <label asp-for="IncludeUppercase" class="form-check-label">
+                    Incluir letras mayúsculas
+                </label>
+            </div>
+
+            <div class="form-check mb-2">
+                <input asp-for="IncludeLowercase" class="form-check-input" />
+                <label asp-for="IncludeLowercase" class="form-check-label">
+                    Incluir letras minúsculas
+                </label>
+            </div>
+
+            <div class="form-check mb-2">
+                <input asp-for="IncludeNumbers" class="form-check-input" />
+                <label asp-for="IncludeNumbers" class="form-check-label">
+                    Incluir números
+                </label>
+            </div>
+
+            <div class="form-check mb-4">
+                <input asp-for="IncludeSymbols" class="form-check-input" />
+                <label asp-for="IncludeSymbols" class="form-check-label">
+                    Incluir símbolos
+                </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary w-100">
+                Generar contraseña
+            </button>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.GeneratedPassword))
+        {
+            <div class="alert alert-success mt-4 text-center">
+                <h5>Contraseña generada:</h5>
+                <strong>@Model.GeneratedPassword</strong>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

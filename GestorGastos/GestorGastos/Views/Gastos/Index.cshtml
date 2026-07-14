@@ -1,0 +1,32 @@
+﻿@model List<GestorGastos.Models.GastosViewModel>
+
+@{
+    ViewData["Title"] = "Lista de Gastos";
+}
+
+<h1>Lista de Gastos</h1>
+
+<a asp-action="Create" class="btn btn-primary">Registrar nuevo gasto</a>
+<a asp-action="Resumen" class="btn btn-success">Ver resumen mensual</a>
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Fecha</th>
+            <th>Descripción</th>
+            <th>Categoría</th>
+            <th>Valor</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gasto in Model)
+        {
+            <tr>
+                <td>@gasto.Fecha.ToShortDateString()</td>
+                <td>@gasto.Descripcion</td>
+                <td>@gasto.Categoria</td>
+                <td>@gasto.Valor.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>

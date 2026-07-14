@@ -1,0 +1,143 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage 
+    x:Class="GestorGastosMobile.Views.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#101418"
+    Title="Inicio">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="20">
+
+            <VerticalStackLayout Spacing="4">
+                <Label 
+                    Text="Gestor de Gastos"
+                    FontSize="30"
+                    FontAttributes="Bold"
+                    TextColor="White" />
+
+                <Label 
+                    Text="Controla tus gastos mensuales de forma sencilla"
+                    FontSize="15"
+                    TextColor="#AAB2BD" />
+            </VerticalStackLayout>
+
+            <Border 
+                BackgroundColor="#7C3AED"
+                StrokeShape="RoundRectangle 24"
+                Padding="22">
+
+                <VerticalStackLayout Spacing="10">
+                    <Label 
+                        Text="Total gastado este mes"
+                        TextColor="#EDE9FE"
+                        FontSize="15" />
+
+                    <Label 
+                        x:Name="TotalMesLabel"
+                        Text="$0"
+                        TextColor="White"
+                        FontSize="38"
+                        FontAttributes="Bold" />
+
+                    <Label 
+                        Text="Resumen de tus gastos registrados"
+                        TextColor="#DDD6FE"
+                        FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+
+                <Border 
+                    Grid.Column="0"
+                    BackgroundColor="#1F2937"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Gastos" TextColor="#AAB2BD" FontSize="14" />
+
+                        <Label 
+                            x:Name="CantidadGastosLabel"
+                            Text="0"
+                            TextColor="White"
+                            FontSize="28"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Registrados" TextColor="#AAB2BD" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border 
+                    Grid.Column="1"
+                    BackgroundColor="#1F2937"
+                    StrokeShape="RoundRectangle 20"
+                    Padding="18">
+
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Categoría top" TextColor="#AAB2BD" FontSize="14" />
+
+                        <Label 
+                            x:Name="CategoriaTopLabel"
+                            Text="N/A"
+                            TextColor="White"
+                            FontSize="24"
+                            FontAttributes="Bold" />
+
+                        <Label Text="Mayor gasto" TextColor="#AAB2BD" FontSize="13" />
+                    </VerticalStackLayout>
+                </Border>
+
+            </Grid>
+
+            <Button 
+                Text="Registrar nuevo gasto"
+                BackgroundColor="#22C55E"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                HeightRequest="55"
+                Clicked="OnRegistrarGastoClicked" />
+
+            <Button 
+                Text="Ver resumen mensual"
+                BackgroundColor="#2563EB"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                HeightRequest="55"
+                Clicked="OnResumenClicked" />
+
+            <Button 
+                Text="Explorar gastos por mes"
+                BackgroundColor="#374151"
+                TextColor="White"
+                FontAttributes="Bold"
+                CornerRadius="18"
+                HeightRequest="55"
+                Clicked="OnExplorarClicked" />
+
+            <Border 
+                BackgroundColor="#1F2937"
+                StrokeShape="RoundRectangle 20"
+                Padding="18">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label 
+                        Text="Estado de la app"
+                        TextColor="White"
+                        FontSize="18"
+                        FontAttributes="Bold" />
+
+                    <Label 
+                        Text="Los gastos se guardan localmente en SQLite dentro del dispositivo."
+                        TextColor="#AAB2BD"
+                        FontSize="14" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

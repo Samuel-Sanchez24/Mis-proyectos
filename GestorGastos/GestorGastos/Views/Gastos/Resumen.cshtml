@@ -1,0 +1,30 @@
+﻿@model List<GestorGastos.Models.GastosViewModel>
+
+@{
+    ViewData["Title"] = "Resumen Mensual";
+    var resumen = ViewBag.ResumenPorCategoria;
+}
+
+<h1>Resumen Mensual</h1>
+
+<h3>Total gastado este mes: @ViewBag.TotalMes.ToString("C")</h3>S
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Categoría</th>
+            <th>Total Gastado</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in resumen)
+        {
+            <tr>
+                <td>@item.Categoria</td>
+                <td>@item.Total.ToString("C")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

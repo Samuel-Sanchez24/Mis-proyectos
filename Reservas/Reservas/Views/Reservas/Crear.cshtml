@@ -1,0 +1,57 @@
+﻿@model Reservas.ViewModels.ReservaViewModel
+
+@{
+    ViewData["Title"] = "Crear Reserva";
+}
+
+<h1>Nueva reserva</h1>
+
+<form asp-action="Crear" method="post">
+
+    <div asp-validation-summary="All" class="text-danger mb-3"></div>
+
+    <div class="mb-3">
+        <label class="form-label">Usuario</label>
+
+        <select asp-for="Reserva.UsuarioId" class="form-control">
+            <option value="">Seleccione un usuario</option>
+
+            @foreach (var usuario in Model.Usuarios)
+            {
+                <option value="@usuario.Id">@usuario.Name</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Servicio</label>
+
+        <select asp-for="Reserva.ServicioId" class="form-control">
+            <option value="">Seleccione un servicio</option>
+
+            @foreach (var servicio in Model.Servicios)
+            {
+                <option value="@servicio.Id">@servicio.Nombre</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha</label>
+        <input asp-for="Reserva.Fecha" type="date" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Hora</label>
+        <input asp-for="Reserva.Hora" type="time" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">
+        Confirmar reserva
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Volver
+    </a>
+
+</form>

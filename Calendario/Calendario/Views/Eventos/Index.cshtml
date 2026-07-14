@@ -1,0 +1,58 @@
+﻿@{
+    ViewData["Title"] = "Calendario de Eventos";
+    var recordatorios = ViewBag.Recordatorios as List<Calendario.Models.Evento>;
+}
+
+<h1>Calendario de Eventos</h1>
+
+<a asp-action="Create" class="btn btn-primary mb-3">Agregar Evento</a>
+
+@if (recordatorios != null && recordatorios.Any())
+{
+    <div class="alert alert-warning">
+        <h5>Recordatorios pendientes</h5>
+
+        <ul>
+            @foreach (var item in recordatorios)
+            {
+                <li>
+                    <strong>@item.Titulo</strong> - 
+                    @item.FechaInicio.ToString("dd/MM/yyyy HH:mm")
+                </li>
+            }
+        </ul>
+    </div>
+}
+
+<div id="calendar"></div>
+
+<link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css" rel="stylesheet" />
+<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        var calendarElement = document.getElementById('calendar');
+
+        var calendar = new FullCalendar.Calendar(calendarElement, {
+            initialView: 'dayGridMonth',
+            locale: 'es',
+            height: 650,
+            headerToolbar: {
+                left: 'prev,next today',
+                center: 'title',
+                right: 'dayGridMonth,timeGridWeek,timeGridDay'
+            },
+            events: '/Eventos/ObtenerEventos',
+
+            dateClick: function (info) {
+                window.location.href = '/Eventos/Create?fecha=' + info.dateStr;
+            },
+
+            eventClick: function (info) {
+                window.location.href = '/Eventos/Edit/' + info.event.id;
+            }
+        });
+
+        calendar.render();
+    });
+</script>

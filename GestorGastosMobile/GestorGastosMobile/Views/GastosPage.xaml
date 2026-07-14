@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="GestorGastosMobile.Views.GastosPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    BackgroundColor="#101418"
+    Title="Mis gastos">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="24" RowSpacing="18">
+
+        <VerticalStackLayout Grid.Row="0" Spacing="6">
+            <Label
+                Text="Mis gastos"
+                FontSize="30"
+                FontAttributes="Bold"
+                TextColor="White" />
+
+            <Label
+                Text="Consulta, edita o elimina tus gastos registrados"
+                FontSize="15"
+                TextColor="#AAB2BD" />
+        </VerticalStackLayout>
+
+        <Button
+            Grid.Row="1"
+            Text="Registrar nuevo gasto"
+            BackgroundColor="#22C55E"
+            TextColor="White"
+            FontAttributes="Bold"
+            CornerRadius="18"
+            HeightRequest="55"
+            Clicked="OnNuevoGastoClicked" />
+
+        <CollectionView
+            Grid.Row="2"
+            x:Name="GastosCollectionView"
+            EmptyView="No tienes gastos registrados todavía.">
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border
+                        BackgroundColor="#1F2937"
+                        StrokeShape="RoundRectangle 18"
+                        Padding="16"
+                        Margin="0,0,0,12">
+
+                        <VerticalStackLayout Spacing="12">
+
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto">
+
+                                <Label
+                                    Grid.Row="0"
+                                    Grid.Column="0"
+                                    Text="{Binding Descripcion}"
+                                    TextColor="White"
+                                    FontSize="18"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Grid.Row="0"
+                                    Grid.Column="1"
+                                    Text="{Binding Valor, StringFormat='${0:N0}'}"
+                                    TextColor="#22C55E"
+                                    FontSize="18"
+                                    FontAttributes="Bold" />
+
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="0"
+                                    Text="{Binding Categoria}"
+                                    TextColor="#AAB2BD"
+                                    FontSize="14" />
+
+                                <Label
+                                    Grid.Row="1"
+                                    Grid.Column="1"
+                                    Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}"
+                                    TextColor="#AAB2BD"
+                                    FontSize="14" />
+
+                                <Label
+                                    Grid.Row="2"
+                                    Grid.ColumnSpan="2"
+                                    Text="{Binding Nota}"
+                                    TextColor="#6B7280"
+                                    FontSize="13"
+                                    Margin="0,6,0,0" />
+
+                            </Grid>
+
+                            <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+
+                                <Button
+                                    Grid.Column="0"
+                                    Text="Editar"
+                                    BackgroundColor="#2563EB"
+                                    TextColor="White"
+                                    CornerRadius="14"
+                                    HeightRequest="45"
+                                    CommandParameter="{Binding Id}"
+                                    Clicked="OnEditarClicked" />
+
+                                <Button
+                                    Grid.Column="1"
+                                    Text="Eliminar"
+                                    BackgroundColor="#DC2626"
+                                    TextColor="White"
+                                    CornerRadius="14"
+                                    HeightRequest="45"
+                                    CommandParameter="{Binding Id}"
+                                    Clicked="OnEliminarClicked" />
+
+                            </Grid>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

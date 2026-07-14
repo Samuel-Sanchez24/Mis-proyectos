@@ -1,0 +1,29 @@
+﻿@model GestorNotas.Models.Nota
+
+@{
+    ViewData["Title"] = "Crear nota";
+}
+
+<h1>Crear nota</h1>
+
+<form asp-action="Create" method="post">
+    <div class="form-group mb-3">
+        <label>Título</label>
+        <input asp-for="Titulo" class="form-control" />
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Contenido</label>
+        <textarea asp-for="Contenido" class="form-control" rows="5"></textarea>
+    </div>
+
+    <div class="form-group mb-3">
+        <label>Categoría</label>
+        <select asp-for="CategoriaId" class="form-control" asp-items="ViewBag.Categorias">
+            <option value="">Seleccione una categoría</option>
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
+</form>

@@ -1,0 +1,60 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-5">
+        <h1 class="display-4">Sistema de Reservas</h1>
+        <p class="lead">
+            Administra clientes, servicios y reservas desde un solo lugar.
+        </p>
+    </div>
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center shadow">
+                <div class="card-body"> 
+                    <h3 class="card-title">Usuarios</h3>
+                    <p class="card-text">
+                        Registra y consulta los usuarios que realizan reservas.
+                    </p>
+                    <a asp-controller="Usuarios" asp-action="Index" class="btn btn-primary">
+                        Ver usuarios
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h3 class="card-title">Servicios</h3>
+                    <p class="card-text">
+                        Administra los servicios disponibles para reservar.
+                    </p>
+                    <a asp-controller="Servicios" asp-action="Index" class="btn btn-success">
+                        Ver servicios
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4 mb-4">
+            <div class="card text-center shadow">
+                <div class="card-body">
+                    <h3 class="card-title">Reservas</h3>
+                    <p class="card-text">
+                        Crea, confirma y consulta las reservas realizadas.
+                    </p>
+                    <a asp-controller="Reservas" asp-action="Index" class="btn btn-warning">
+                        Ver reservas
+                    </a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,27 @@
+﻿@model Reservas.Models.Servicio
+
+<h1>Crear servicio</h1>
+
+<form asp-action="Crear" method="post"> 
+    <div class="mb-3">
+        <label>Nombre</label>
+        <input asp-for="Nombre" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Descripción</label>
+        <input asp-for="Descripcion" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Precio</label>
+        <input asp-for="Precio" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Duración en minutos</label>
+        <input asp-for="DuracionMinutos" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+</form>
